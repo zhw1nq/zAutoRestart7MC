@@ -1,4 +1,4 @@
-# zAutoRestart7GC
+# zAutoRestart7MC
 
 An automatic server restart plugin for **Counter-Strike 2** running on **SwiftlyS2** (.NET 10).
 
@@ -88,7 +88,7 @@ dotnet build -c Release
 ```bash
 dotnet publish -c Release
 ```
-The output zip archive will be generated at `build/zAutoRestart7GC.zip`. Extract it into your game server's `addons/swiftlys2/plugins/` directory.
+The output zip archive will be generated at `build/zAutoRestart7MC.zip`. Extract it into your game server's `addons/swiftlys2/plugins/` directory.
 
 ---
 

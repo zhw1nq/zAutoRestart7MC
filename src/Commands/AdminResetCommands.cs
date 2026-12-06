@@ -2,11 +2,11 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Commands;
-using zAutoRestart7GC.Config;
-using zAutoRestart7GC.Cron;
-using zAutoRestart7GC.Services;
+using zAutoRestart7MC.Config;
+using zAutoRestart7MC.Cron;
+using zAutoRestart7MC.Services;
 
-namespace zAutoRestart7GC.Commands;
+namespace zAutoRestart7MC.Commands;
 
 public class AdminResetCommands
 {
@@ -36,7 +36,7 @@ public class AdminResetCommands
     var requiredPerm = _config.CurrentValue.Permissions.HardReset;
     if (!PermissionHelper.HasPermissionOrWildcard(_core, context.Sender, requiredPerm))
     {
-      context.Reply(_formatter.FormatChat("error.no_permission"));
+      _formatter.Reply(context, "error.no_permission");
       return;
     }
 
@@ -53,13 +53,13 @@ public class AdminResetCommands
     var requiredPerm = _config.CurrentValue.Permissions.SetSchedule;
     if (!PermissionHelper.HasPermissionOrWildcard(_core, context.Sender, requiredPerm))
     {
-      context.Reply(_formatter.FormatChat("error.no_permission"));
+      _formatter.Reply(context, "error.no_permission");
       return;
     }
 
     if (context.Args.Length == 0)
     {
-      context.Reply(_formatter.FormatChat("chat.sreset.usage"));
+      _formatter.Reply(context, "chat.sreset.usage");
       return;
     }
 
@@ -71,14 +71,14 @@ public class AdminResetCommands
     {
       if (!_restartManager.RemoveTemporarySchedule(adminName, adminSteamId))
       {
-        context.Reply(_formatter.FormatChat("chat.sreset.no_temp"));
+        _formatter.Reply(context, "chat.sreset.no_temp");
       }
       return;
     }
 
     if (!TimeStringParser.TryParse(arg, out var duration))
     {
-      context.Reply(_formatter.FormatChat("chat.sreset.invalid_time"));
+      _formatter.Reply(context, "chat.sreset.invalid_time");
       return;
     }
 

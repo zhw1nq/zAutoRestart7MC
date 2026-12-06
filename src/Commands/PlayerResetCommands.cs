@@ -2,10 +2,10 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Commands;
-using zAutoRestart7GC.Config;
-using zAutoRestart7GC.Services;
+using zAutoRestart7MC.Config;
+using zAutoRestart7MC.Services;
 
-namespace zAutoRestart7GC.Commands;
+namespace zAutoRestart7MC.Commands;
 
 public class PlayerResetCommands
 {
@@ -34,21 +34,23 @@ public class PlayerResetCommands
   {
     if (!context.IsSentByPlayer)
     {
-      context.Reply("This command can only be used by players.");
+      _logger.LogDebug("Console attempted to run player-only command !ereset.");
+      _formatter.Reply(context, "error.player_only");
       return;
     }
 
     var requiredPerm = _config.CurrentValue.Permissions.ExtendReset;
     if (!string.IsNullOrWhiteSpace(requiredPerm) && !PermissionHelper.HasPermissionOrWildcard(_core, context.Sender, requiredPerm))
     {
-      context.Reply(_formatter.FormatChat("error.no_permission"));
+      _logger.LogWarning("Player {Name} ({SteamId}) denied permission for !ereset.", context.Sender!.Name, context.Sender.SteamID);
+      _formatter.Reply(context, "error.no_permission");
       return;
     }
 
     var player = context.Sender!;
     if (!_voteExtend.TryVote(player, out var feedbackKey, out var feedbackArgs))
     {
-      context.Reply(_formatter.FormatChat(feedbackKey, feedbackArgs));
+      _formatter.Reply(context, feedbackKey, feedbackArgs);
     }
   }
 }

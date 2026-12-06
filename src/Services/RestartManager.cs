@@ -3,11 +3,11 @@ using Microsoft.Extensions.Options;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.ProtobufDefinitions;
 using SwiftlyS2.Shared.Scheduler;
-using zAutoRestart7GC.Config;
-using zAutoRestart7GC.Cron;
-using zAutoRestart7GC.Enums;
+using zAutoRestart7MC.Config;
+using zAutoRestart7MC.Cron;
+using zAutoRestart7MC.Enums;
 
-namespace zAutoRestart7GC.Services;
+namespace zAutoRestart7MC.Services;
 
 public class RestartManager : IRestartManager
 {
@@ -27,6 +27,7 @@ public class RestartManager : IRestartManager
   private readonly HashSet<int> _notifiedIntervals = new();
   private int _countdownSecondsRemaining = 3;
   private string _restartReason = "Scheduled restart";
+  private readonly IDisposable? _configChangeSubscription;
 
   public RestartState State => _state;
   public DateTime? TargetResetTime => _targetResetTime;
@@ -48,21 +49,20 @@ public class RestartManager : IRestartManager
     _soundService = soundService;
     _logger = logger;
 
-    // Connect vote extend callbacks
-    if (_voteExtend is VoteExtendManager vm)
-    {
-      vm.GetRemainingTimeFunc = GetRemainingTime;
-      vm.GetScheduledTimeFunc = () => _targetResetTime;
-      vm.OnExtendApproved += ExtendSchedule;
-    }
+    _voteExtend.GetRemainingTimeFunc = GetRemainingTime;
+    _voteExtend.GetScheduledTimeFunc = () => _targetResetTime;
+    _voteExtend.OnExtendApproved += ExtendSchedule;
 
-    _config.OnChange(newCfg =>
+    _configChangeSubscription = _config.OnChange(_ =>
     {
-      _logger.LogInformation("Configuration changed. Re-evaluating schedule...");
-      if (!_isTemporarySchedule && _state == RestartState.Scheduled)
+      _core.Scheduler.NextTick(() =>
       {
-        ComputeNextCronSchedule();
-      }
+        _logger.LogInformation("Configuration changed. Re-evaluating schedule...");
+        if (!_isTemporarySchedule && _state == RestartState.Scheduled)
+        {
+          ComputeNextCronSchedule();
+        }
+      });
     });
   }
 
@@ -83,13 +83,20 @@ public class RestartManager : IRestartManager
   public void Shutdown()
   {
     _logger.LogInformation("Shutting down RestartManager...");
+    _configChangeSubscription?.Dispose();
+    _voteExtend.OnExtendApproved -= ExtendSchedule;
+    _voteExtend.GetRemainingTimeFunc = null;
+    _voteExtend.GetScheduledTimeFunc = null;
     _timerCts?.Cancel();
+    _timerCts?.Dispose();
     _timerCts = null;
     _state = RestartState.Idle;
   }
 
   private void ComputeNextCronSchedule()
   {
+    _voteExtend.ResetVotes();
+
     var cronStr = _config.CurrentValue.CronSchedule;
     if (CronExpression.TryParse(cronStr, out var cron))
     {
@@ -116,7 +123,6 @@ public class RestartManager : IRestartManager
   {
     _notifiedIntervals.Clear();
     var intervals = _config.CurrentValue.WarningIntervalsMinutes;
-    // Any interval strictly greater than remaining time (with a small 0.1m buffer) has already passed
     foreach (var interval in intervals)
     {
       if (interval > remaining.TotalMinutes + 0.1)
@@ -163,14 +169,12 @@ public class RestartManager : IRestartManager
     var remaining = _targetResetTime.Value - DateTime.Now;
     int countdownThreshold = Math.Max(1, _config.CurrentValue.CountdownSeconds);
 
-    // When countdown threshold (e.g. 3s) is reached, begin countdown
     if (remaining.TotalSeconds <= countdownThreshold)
     {
       OnScheduledTimeReached();
       return;
     }
 
-    // Check warning intervals (30, 15, 10, 5, 1 minutes)
     var intervals = _config.CurrentValue.WarningIntervalsMinutes;
     foreach (var interval in intervals.OrderByDescending(x => x))
     {
@@ -225,8 +229,6 @@ public class RestartManager : IRestartManager
     _logger.LogInformation("Starting {Seconds}-second countdown. Reason: {Reason}", seconds, reason);
   }
 
-  public void Start8SecondsCountdown(string reason = "Scheduled restart") => StartCountdown(reason);
-
   private void ProcessCountdownTick()
   {
     if (_countdownSecondsRemaining > 0)
@@ -276,8 +278,10 @@ public class RestartManager : IRestartManager
   {
     _logger.LogWarning("Admin {Admin} ({SteamId}) triggered a hard reset.", adminName, adminSteamId);
 
+    int countdownSeconds = Math.Max(1, _config.CurrentValue.CountdownSeconds);
+    _voteExtend.ResetVotes();
     _soundService.PlayNotificationSound();
-    _formatter.BroadcastChat("chat.hreset.executed", adminName);
+    _formatter.BroadcastChat("chat.hreset.executed", adminName, countdownSeconds);
 
     _ = _webhook.SendHardResetAsync(adminName, adminSteamId);
 
@@ -286,6 +290,7 @@ public class RestartManager : IRestartManager
 
   public void SetTemporarySchedule(TimeSpan duration, string adminName, ulong adminSteamId)
   {
+    _voteExtend.ResetVotes();
     _targetResetTime = DateTime.Now.Add(duration);
     _isTemporarySchedule = true;
     SyncNotifiedIntervals(duration);

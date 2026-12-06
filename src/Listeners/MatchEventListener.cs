@@ -2,9 +2,9 @@ using Microsoft.Extensions.Logging;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.GameEventDefinitions;
 using SwiftlyS2.Shared.Misc;
-using zAutoRestart7GC.Services;
+using zAutoRestart7MC.Services;
 
-namespace zAutoRestart7GC.Listeners;
+namespace zAutoRestart7MC.Listeners;
 
 public class MatchEventListener : IDisposable
 {

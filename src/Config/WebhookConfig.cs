@@ -1,4 +1,4 @@
-namespace zAutoRestart7GC.Config;
+namespace zAutoRestart7MC.Config;
 
 public class WebhookEventsConfig
 {
@@ -19,4 +19,3 @@ public class WebhookConfig
   public string ServerNameOverride { get; set; } = "";
   public WebhookEventsConfig Events { get; set; } = new();
 }
-

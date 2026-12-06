@@ -3,13 +3,16 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SwiftlyS2.Shared;
-using zAutoRestart7GC.Config;
+using zAutoRestart7MC.Config;
 
-namespace zAutoRestart7GC.Services;
+namespace zAutoRestart7MC.Services;
 
 public class WebhookService : IWebhookService
 {
-  private static readonly HttpClient HttpClient = new();
+  private static readonly HttpClient HttpClient = new()
+  {
+    Timeout = TimeSpan.FromSeconds(10)
+  };
   private readonly ISwiftlyCore _core;
   private readonly IOptionsMonitor<AutoRestartConfig> _config;
   private readonly ILogger<WebhookService> _logger;
@@ -73,16 +76,16 @@ public class WebhookService : IWebhookService
                         timestamp = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"),
                         footer = new
                         {
-                            text = "zAutoRestart7GC • SwiftlyS2"
+                            text = "zAutoRestart7MC • SwiftlyS2"
                         }
                     }
                 }
       };
 
       var json = JsonSerializer.Serialize(payload);
-      var content = new StringContent(json, Encoding.UTF8, "application/json");
+      using var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-      var response = await HttpClient.PostAsync(webhookConfig.WebhookUrl, content);
+      using var response = await HttpClient.PostAsync(webhookConfig.WebhookUrl, content);
       if (!response.IsSuccessStatusCode)
       {
         _logger.LogWarning("Failed to post Discord webhook. Status: {StatusCode}", response.StatusCode);
@@ -110,7 +113,7 @@ public class WebhookService : IWebhookService
     await PostEmbedAsync(
         "⚠️ Server Restart Warning",
         $"The server **{serverName}** is scheduled to restart soon.",
-        16753920, // Orange
+        16753920,
         fields
     );
   }
@@ -131,7 +134,7 @@ public class WebhookService : IWebhookService
     await PostEmbedAsync(
         "⏳ Scheduled Restart Postponed (Match In Progress)",
         $"Server **{serverName}** reached scheduled restart time, but a match is currently active. The restart will initiate immediately upon match completion.",
-        3447003, // Blue
+        3447003,
         fields
     );
   }
@@ -140,18 +143,19 @@ public class WebhookService : IWebhookService
   {
     if (!_config.CurrentValue.Webhook.Events.NotifyOnHardReset) return;
 
+    int countdownSeconds = Math.Max(1, _config.CurrentValue.CountdownSeconds);
     var serverName = GetServerName();
     var fields = new List<object>
         {
             new { name = "Server", value = $"`{serverName}`", inline = true },
             new { name = "Triggered By", value = $"**{adminName}** (`{adminSteamId}`)", inline = true },
-            new { name = "Action", value = "Forced immediate 8s restart sequence", inline = false }
+            new { name = "Action", value = $"Forced immediate {countdownSeconds}s restart sequence", inline = false }
         };
 
     await PostEmbedAsync(
         "🚨 Hard Restart Initiated",
         $"An administrator triggered a forced hard reset on **{serverName}**.",
-        15158332, // Red
+        15158332,
         fields
     );
   }
@@ -173,7 +177,7 @@ public class WebhookService : IWebhookService
     await PostEmbedAsync(
         "✅ Restart Postponed by Player Vote",
         $"Players on **{serverName}** voted to postpone the server restart.",
-        3066993, // Green
+        3066993,
         fields
     );
   }
@@ -195,7 +199,7 @@ public class WebhookService : IWebhookService
     await PostEmbedAsync(
         "📅 Temporary Restart Scheduled",
         $"An administrator scheduled a temporary restart on **{serverName}**.",
-        3447003, // Blue
+        3447003,
         fields
     );
   }
@@ -215,7 +219,7 @@ public class WebhookService : IWebhookService
     await PostEmbedAsync(
         "🗑️ Temporary Schedule Cancelled",
         $"An administrator removed the temporary restart schedule on **{serverName}**.",
-        10070709, // Grey
+        10070709,
         fields
     );
   }
@@ -234,7 +238,7 @@ public class WebhookService : IWebhookService
     await PostEmbedAsync(
         "🔄 Server Restarting Now",
         $"Server **{serverName}** is shutting down for restart (`quit`).",
-        15158332, // Red
+        15158332,
         fields
     );
   }

@@ -7,9 +7,9 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-    <AssemblyName>zAutoRestart7GC</AssemblyName>
+    <AssemblyName>zAutoRestart7MC</AssemblyName>
     <OutputPath>$(MSBuildThisFileDirectory)build/</OutputPath>
-    <PublishDir>$(OutputPath)publish/zAutoRestart7GC</PublishDir>
+    <PublishDir>$(OutputPath)publish/zAutoRestart7MC</PublishDir>
   </PropertyGroup>
 
   <ItemGroup>

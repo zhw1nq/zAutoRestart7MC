@@ -2,9 +2,9 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Players;
-using zAutoRestart7GC.Config;
+using zAutoRestart7MC.Config;
 
-namespace zAutoRestart7GC.Services;
+namespace zAutoRestart7MC.Services;
 
 public class VoteExtendManager : IVoteExtendManager
 {
@@ -69,7 +69,8 @@ public class VoteExtendManager : IVoteExtendManager
       return false;
     }
 
-    if (remaining.Value.TotalMinutes > extendConfig.AllowedWindowMinutes || remaining.Value.TotalSeconds <= 8)
+    int countdownThreshold = Math.Max(1, _config.CurrentValue.CountdownSeconds);
+    if (remaining.Value.TotalMinutes > extendConfig.AllowedWindowMinutes || remaining.Value.TotalSeconds <= countdownThreshold)
     {
       reasonKey = "chat.ereset.not_scheduled";
       return false;
@@ -145,11 +146,9 @@ public class VoteExtendManager : IVoteExtendManager
     _logger.LogInformation("Vote extension passed! ({Votes}/{Total}). Extending by {Minutes} minutes.",
         currentVotes, totalHumans, extendConfig.ExtendMinutes);
 
-    // Clear active votes for this cycle
     _votedSteamIds.Clear();
     _voterPlayerIds.Clear();
 
-    // Trigger callback to update target time
     OnExtendApproved?.Invoke(extendConfig.ExtendMinutes);
 
     var newTime = GetScheduledTimeFunc?.Invoke() ?? DateTime.Now.AddMinutes(extendConfig.ExtendMinutes);
@@ -170,7 +169,6 @@ public class VoteExtendManager : IVoteExtendManager
       _logger.LogInformation("Voter with SteamID {SteamId} disconnected. Vote removed.", steamId);
     }
 
-    // Check if remaining voters now meet >= 80%
     if (_votedSteamIds.Count > 0 && CanVoteNow(out _, out _))
     {
       CheckVoteProgress();

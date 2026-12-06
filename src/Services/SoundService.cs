@@ -2,9 +2,9 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Sounds;
-using zAutoRestart7GC.Config;
+using zAutoRestart7MC.Config;
 
-namespace zAutoRestart7GC.Services;
+namespace zAutoRestart7MC.Services;
 
 public class SoundService : ISoundService
 {

@@ -1,6 +1,6 @@
-using zAutoRestart7GC.Enums;
+using zAutoRestart7MC.Enums;
 
-namespace zAutoRestart7GC.Services;
+namespace zAutoRestart7MC.Services;
 
 public interface IRestartManager
 {
@@ -16,6 +16,5 @@ public interface IRestartManager
 
   void TriggerHardReset(string adminName, ulong adminSteamId);
   void StartCountdown(string reason = "Scheduled restart");
-  void Start8SecondsCountdown(string reason = "Scheduled restart");
   void OnMatchEnd();
 }

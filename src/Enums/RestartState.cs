@@ -1,4 +1,4 @@
-namespace zAutoRestart7GC.Enums;
+namespace zAutoRestart7MC.Enums;
 
 public enum RestartState
 {

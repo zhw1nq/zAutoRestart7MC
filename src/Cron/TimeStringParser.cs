@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace zAutoRestart7GC.Cron;
+namespace zAutoRestart7MC.Cron;
 
 public static class TimeStringParser
 {
@@ -15,7 +15,6 @@ public static class TimeStringParser
 
     var trimmed = input.Trim();
 
-    // Direct plain integer fallback: treat as minutes (e.g. "30")
     if (int.TryParse(trimmed, out var plainMinutes))
     {
       if (plainMinutes <= 0) return false;

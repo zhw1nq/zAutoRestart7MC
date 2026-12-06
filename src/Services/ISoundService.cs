@@ -1,4 +1,4 @@
-namespace zAutoRestart7GC.Services;
+namespace zAutoRestart7MC.Services;
 
 public interface ISoundService
 {

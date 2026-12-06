@@ -1,12 +1,7 @@
 using System.Text.RegularExpressions;
 
-namespace zAutoRestart7GC.Cron;
+namespace zAutoRestart7MC.Cron;
 
-/// <summary>
-/// A zero-dependency 5-field cron parser supporting:
-/// Minute (0-59), Hour (0-23), Day of Month (1-31), Month (1-12), Day of Week (0-6, 0=Sunday).
-/// Supports *, */step, lists (1,2,3), and ranges (1-5).
-/// </summary>
 public class CronExpression
 {
   private readonly HashSet<int> _minutes;
@@ -33,7 +28,6 @@ public class CronExpression
     _daysOfWeek = ParseDayOfWeekField(parts[4]);
   }
 
-
   public static bool TryParse(string expression, out CronExpression? result)
   {
     try
@@ -50,10 +44,8 @@ public class CronExpression
 
   public DateTime? GetNextOccurrence(DateTime from)
   {
-    // Start from the next minute, zeroing out seconds and milliseconds
     var current = new DateTime(from.Year, from.Month, from.Day, from.Hour, from.Minute, 0, from.Kind).AddMinutes(1);
 
-    // Search up to 366 days in advance
     var limit = from.AddYears(1);
 
     while (current <= limit)
@@ -94,7 +86,7 @@ public class CronExpression
     if (set.Contains(7))
     {
       set.Remove(7);
-      set.Add(0); // 7 is also Sunday in some cron notations
+      set.Add(0);
     }
     return set;
   }

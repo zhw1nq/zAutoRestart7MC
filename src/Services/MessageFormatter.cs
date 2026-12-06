@@ -1,10 +1,13 @@
 using SwiftlyS2.Shared;
+using SwiftlyS2.Shared.Commands;
 using SwiftlyS2.Shared.Players;
+using SwiftlyS2.Shared.Translation;
 
-namespace zAutoRestart7GC.Services;
+namespace zAutoRestart7MC.Services;
 
 public class MessageFormatter : IMessageFormatter
 {
+  private const string DefaultPrefix = "[GOLD]AutoRestart [SILVER]» [DEFAULT]";
   private readonly ISwiftlyCore _core;
 
   public MessageFormatter(ISwiftlyCore core)
@@ -14,48 +17,81 @@ public class MessageFormatter : IMessageFormatter
 
   public string GetPrefix()
   {
-    var localizer = _core.Localizer;
-    var prefix = localizer["prefix"];
-    return string.IsNullOrEmpty(prefix) ? "[GOLD]AutoRestart [SILVER]» " : prefix;
+    return ResolvePrefix(_core.Localizer);
   }
 
   public string FormatChat(string key, params object[] args)
   {
-    var localizer = _core.Localizer;
-    var msg = args.Length > 0 ? localizer[key, args] : localizer[key];
-    return GetPrefix() + msg;
+    return FormatChatWith(_core.Localizer, key, args);
   }
 
   public string FormatHtml(string key, params object[] args)
   {
-    var localizer = _core.Localizer;
-    return args.Length > 0 ? localizer[key, args] : localizer[key];
+    return FormatHtmlWith(_core.Localizer, key, args);
   }
 
   public void BroadcastChat(string key, params object[] args)
   {
-    var formatted = FormatChat(key, args);
-    _core.PlayerManager.SendChat(formatted);
+    foreach (var player in _core.PlayerManager.GetAllValidPlayers())
+    {
+      if (player.IsValid && !player.IsFakeClient)
+      {
+        SendPlayerChat(player, key, args);
+      }
+    }
   }
 
   public void BroadcastCenterHtml(string key, int durationSeconds, params object[] args)
   {
-    var html = FormatHtml(key, args);
     int durationMs = Math.Max(1000, durationSeconds * 1000);
-    _core.PlayerManager.SendCenterHTML(html, durationMs);
+    foreach (var player in _core.PlayerManager.GetAllValidPlayers())
+    {
+      if (player.IsValid && !player.IsFakeClient)
+      {
+        var localizer = _core.Translation.GetPlayerLocalizer(player);
+        player.SendCenterHTML(FormatHtmlWith(localizer, key, args), durationMs);
+      }
+    }
   }
 
   public void SendPlayerChat(IPlayer player, string key, params object[] args)
   {
-    if (player.IsValid)
+    if (!player.IsValid) return;
+
+    var localizer = _core.Translation.GetPlayerLocalizer(player);
+    player.SendChat(FormatChatWith(localizer, key, args));
+  }
+
+  public void Reply(ICommandContext context, string key, params object[] args)
+  {
+    if (context.IsSentByPlayer && context.Sender is { IsValid: true } player)
     {
       var localizer = _core.Translation.GetPlayerLocalizer(player);
-      var prefix = localizer["prefix"];
-      if (string.IsNullOrEmpty(prefix)) prefix = GetPrefix();
-
-      var msg = args.Length > 0 ? localizer[key, args] : localizer[key];
-      player.SendChat(prefix + msg);
+      context.Reply(FormatChatWith(localizer, key, args));
+      return;
     }
+
+    context.Reply(FormatChat(key, args));
+  }
+
+  private string ResolvePrefix(ILocalizer localizer)
+  {
+    var prefix = localizer["prefix"];
+    if (!string.IsNullOrEmpty(prefix)) return prefix;
+
+    var serverPrefix = _core.Localizer["prefix"];
+    return string.IsNullOrEmpty(serverPrefix) ? DefaultPrefix : serverPrefix;
+  }
+
+  private string FormatChatWith(ILocalizer localizer, string key, object[] args)
+  {
+    var msg = args.Length > 0 ? localizer[key, args] : localizer[key];
+    return ResolvePrefix(localizer) + msg;
+  }
+
+  private static string FormatHtmlWith(ILocalizer localizer, string key, object[] args)
+  {
+    return args.Length > 0 ? localizer[key, args] : localizer[key];
   }
 }
 

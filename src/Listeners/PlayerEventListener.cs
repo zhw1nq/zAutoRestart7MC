@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Logging;
 using SwiftlyS2.Shared;
 using SwiftlyS2.Shared.Events;
-using zAutoRestart7GC.Services;
+using zAutoRestart7MC.Services;
 
-namespace zAutoRestart7GC.Listeners;
+namespace zAutoRestart7MC.Listeners;
 
 public class PlayerEventListener : IDisposable
 {

@@ -1,4 +1,4 @@
-namespace zAutoRestart7GC.Config;
+namespace zAutoRestart7MC.Config;
 
 public class ExtendConfig
 {
