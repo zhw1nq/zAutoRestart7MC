@@ -7,7 +7,6 @@ namespace zAutoRestart7MC.Services;
 
 public class MessageFormatter : IMessageFormatter
 {
-  private const string DefaultPrefix = "[GOLD]7MC [SILVER]»[DEFAULT]";
   private readonly ISwiftlyCore _core;
 
   public MessageFormatter(ISwiftlyCore core)
@@ -79,22 +78,46 @@ public class MessageFormatter : IMessageFormatter
     var prefix = localizer["prefix"];
     if (!string.IsNullOrEmpty(prefix) && !string.Equals(prefix, "prefix", StringComparison.Ordinal))
     {
-      return prefix.TrimEnd();
+      return prefix;
     }
 
     var serverPrefix = _core.Localizer["prefix"];
     if (!string.IsNullOrEmpty(serverPrefix) && !string.Equals(serverPrefix, "prefix", StringComparison.Ordinal))
     {
-      return serverPrefix.TrimEnd();
+      return serverPrefix;
     }
 
-    return DefaultPrefix;
+    return string.Empty;
   }
 
   private string FormatChatWith(ILocalizer localizer, string key, object[] args)
   {
     var msg = args.Length > 0 ? localizer[key, args] : localizer[key];
-    return ResolvePrefix(localizer) + msg.TrimStart();
+    return CombineWithPrefix(ResolvePrefix(localizer), msg);
+  }
+
+  private static string CombineWithPrefix(string prefix, string message)
+  {
+    if (string.IsNullOrEmpty(prefix)) return message;
+    if (string.IsNullOrEmpty(message)) return prefix;
+    if (message.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return message;
+
+    return HasTrailingSpace(prefix) || char.IsWhiteSpace(message[0])
+      ? $"{prefix}{message}"
+      : $"{prefix} {message}";
+  }
+
+  private static bool HasTrailingSpace(string prefix)
+  {
+    if (char.IsWhiteSpace(prefix[^1])) return true;
+
+    if (prefix.EndsWith(']'))
+    {
+      var openIndex = prefix.LastIndexOf('[');
+      if (openIndex > 0 && char.IsWhiteSpace(prefix[openIndex - 1])) return true;
+    }
+
+    return false;
   }
 
   private static string FormatHtmlWith(ILocalizer localizer, string key, object[] args)
