@@ -7,7 +7,7 @@ namespace zAutoRestart7MC.Services;
 
 public class MessageFormatter : IMessageFormatter
 {
-  private const string DefaultPrefix = "[GOLD]AutoRestart [SILVER]» [DEFAULT]";
+  private const string DefaultPrefix = "[GOLD]7MC [SILVER]»[DEFAULT]";
   private readonly ISwiftlyCore _core;
 
   public MessageFormatter(ISwiftlyCore core)
@@ -77,16 +77,24 @@ public class MessageFormatter : IMessageFormatter
   private string ResolvePrefix(ILocalizer localizer)
   {
     var prefix = localizer["prefix"];
-    if (!string.IsNullOrEmpty(prefix)) return prefix;
+    if (!string.IsNullOrEmpty(prefix) && !string.Equals(prefix, "prefix", StringComparison.Ordinal))
+    {
+      return prefix.TrimEnd();
+    }
 
     var serverPrefix = _core.Localizer["prefix"];
-    return string.IsNullOrEmpty(serverPrefix) ? DefaultPrefix : serverPrefix;
+    if (!string.IsNullOrEmpty(serverPrefix) && !string.Equals(serverPrefix, "prefix", StringComparison.Ordinal))
+    {
+      return serverPrefix.TrimEnd();
+    }
+
+    return DefaultPrefix;
   }
 
   private string FormatChatWith(ILocalizer localizer, string key, object[] args)
   {
     var msg = args.Length > 0 ? localizer[key, args] : localizer[key];
-    return ResolvePrefix(localizer) + msg;
+    return ResolvePrefix(localizer) + msg.TrimStart();
   }
 
   private static string FormatHtmlWith(ILocalizer localizer, string key, object[] args)

@@ -1,19 +1,19 @@
 {
-  "prefix": "[GOLD]7MC [SILVER]» [DEFAULT]",
+  "prefix": "[GOLD]7MC [SILVER]»[DEFAULT]",
   // Warnings
   "chat.warning.minutes": "[RED]CẢNH BÁO:[DEFAULT] Máy chủ sẽ tự động khởi động lại sau [GOLD]{0}[DEFAULT] phút nữa (lúc [LIME]{1}[DEFAULT])!",
-  "center.warning.minutes": "<font color='red'><b>CẢNH BÁO KHỞI ĐỘNG LẠI</b></font><br><font color='yellow'>Khởi động lại sau <b>{0}</b> phút</font>",
+  "center.warning.minutes": "<span color=\"red\" class=\"fontWeight-bold\">CẢNH BÁO KHỞI ĐỘNG LẠI</span><br><span color=\"yellow\">Khởi động lại sau <span class=\"fontWeight-bold\">{0}</span> phút</span>",
   // Match in progress
   "chat.match_in_progress": "[RED]THÔNG BÁO:[DEFAULT] Đã tới thời gian khởi động, máy chủ sẽ khởi động khi match kết thúc!",
-  "center.match_in_progress": "<font color='red'><b>ĐÃ TỚI THỜI GIAN KHỞI ĐỘNG</b></font><br><font color='yellow'>Máy chủ sẽ khởi động khi match kết thúc!</font>",
-  // Final 8-second sequence
+  "center.match_in_progress": "<span color=\"red\" class=\"fontWeight-bold\">ĐÃ TỚI THỜI GIAN KHỞI ĐỘNG</span><br><span color=\"yellow\">Máy chủ sẽ khởi động khi match kết thúc!</span>",
+  // Final countdown sequence
   "chat.countdown.seconds": "[RED]CẢNH BÁO:[DEFAULT] Máy chủ khởi động lại trong [RED]{0}[DEFAULT] giây nữa!",
-  "center.countdown.seconds": "<font color='red'><b>MÁY CHỦ KHỞI ĐỘNG LẠI</b></font><br><font color='yellow'>Còn lại: <b>{0}s...</b></font>",
+  "center.countdown.seconds": "<span color=\"red\" class=\"fontWeight-bold\">MÁY CHỦ KHỞI ĐỘNG LẠI</span><br><span color=\"yellow\">Còn lại: <span class=\"fontWeight-bold\">{0}s...</span></span>",
   "chat.restarting_now": "[RED]Máy chủ đang thực hiện khởi động lại... Vui lòng kết nối lại sau!",
-  "center.restarting_now": "<font color='red'><b>MÁY CHỦ ĐANG KHỞI ĐỘNG LẠI</b></font><br><font color='white'>Đang ngắt kết nối...</font>",
+  "center.restarting_now": "<span color=\"red\" class=\"fontWeight-bold\">MÁY CHỦ ĐANG KHỞI ĐỘNG LẠI</span><br><span color=\"white\">Đang ngắt kết nối...</span>",
   // Hard Reset (!hreset)
   "chat.hreset.executed": "[RED]Admin [GOLD]{0}[RED] đã thực hiện HARD RESET! Máy chủ khởi động lại sau [LIME]{1}[RED]s!",
-  "center.hreset.executed": "<font color='red'><b>[HARD RESET]</b></font><br>Admin <font color='gold'>{0}</font> đã thực hiện reset!<br><font color='yellow'>Khởi động lại sau {1}s...</font>",
+  "center.hreset.executed": "<span color=\"red\" class=\"fontWeight-bold\">[HARD RESET]</span><br>Admin <span color=\"gold\">{0}</span> đã thực hiện reset!<br><span color=\"yellow\">Khởi động lại sau {1}s...</span>",
   // Extend Reset (!ereset)
   "chat.ereset.not_scheduled": "[LIGHTRED]Hiện tại máy chủ chưa có lịch sắp reset hoặc chưa đến khung giờ được gia hạn.",
   "chat.ereset.already_voted": "[YELLOW]Bạn đã bình chọn gia hạn trước đó rồi.",
@@ -21,13 +21,13 @@
   "chat.ereset.max_reached": "[LIGHTRED]Đã đạt giới hạn số lần gia hạn ({0} lần) cho đợt reset này.",
   "chat.ereset.voted": "[GOLD]{0} [SILVER]đã vote gia hạn reset ([GREEN]{1}[SILVER]/[GREEN]{2}[SILVER] - [LIME]{3}%[SILVER]). Gõ [GOLD]!ereset[SILVER] để vote!",
   "chat.ereset.passed": "[GREEN]Bình chọn thành công! Thời gian reset được hoãn thêm [GOLD]{0}[GREEN] phút. Thời gian reset mới: [GOLD]{1}[GREEN].",
-  "center.ereset.passed": "<font color='lime'><b>ĐÃ GIA HẠN RESET</b></font><br><font color='yellow'>Hoãn khởi động lại thêm <b>{0}</b> phút!</font>",
+  "center.ereset.passed": "<span color=\"lime\" class=\"fontWeight-bold\">ĐÃ GIA HẠN RESET</span><br><span color=\"yellow\">Hoãn khởi động lại thêm <span class=\"fontWeight-bold\">{0}</span> phút!</span>",
   // Set Schedule (!sreset)
   "chat.sreset.usage": "[YELLOW]Cú pháp: [GOLD]!sreset <thời_gian>[YELLOW] (ví dụ: 1h, 30m, 1h30m) hoặc [GOLD]!sreset remove",
   "chat.sreset.scheduled": "[GREEN]Admin [GOLD]{0}[GREEN] đã đặt lịch reset tạm thời sau [GOLD]{1}[GREEN] (lúc [LIME]{2}[GREEN]).",
-  "center.sreset.scheduled": "<font color='lime'><b>ĐÃ CẬP NHẬT LỊCH</b></font><br><font color='yellow'>Khởi động lại tạm thời sau <b>{0}</b></font>",
+  "center.sreset.scheduled": "<span color=\"lime\" class=\"fontWeight-bold\">ĐÃ CẬP NHẬT LỊCH</span><br><span color=\"yellow\">Khởi động lại tạm thời sau <span class=\"fontWeight-bold\">{0}</span></span>",
   "chat.sreset.removed": "[GREEN]Admin [GOLD]{0}[GREEN] đã huỷ lịch reset tạm thời.",
-  "center.sreset.removed": "<font color='lime'><b>ĐÃ HUỶ LỊCH TẠM THỜI</b></font><br><font color='white'>Đã quay lại lịch định kỳ bình thường!</font>",
+  "center.sreset.removed": "<span color=\"lime\" class=\"fontWeight-bold\">ĐÃ HUỶ LỊCH TẠM THỜI</span><br><span color=\"white\">Đã quay lại lịch định kỳ bình thường!</span>",
   "chat.sreset.no_temp": "[LIGHTRED]Hiện không có lịch reset tạm thời nào để xoá.",
   "chat.sreset.invalid_time": "[LIGHTRED]Định dạng thời gian không hợp lệ! Hãy dùng số kèm theo 'h' hoặc 'm' (ví dụ: 45m, 1h).",
   // Permissions & Errors
