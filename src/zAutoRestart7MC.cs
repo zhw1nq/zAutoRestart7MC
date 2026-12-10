@@ -19,6 +19,7 @@ namespace zAutoRestart7MC;
 public partial class zAutoRestart7MC : BasePlugin
 {
   private ServiceProvider? _serviceProvider;
+  private IPanelServerService? _panelServer;
   private IRestartManager? _restartManager;
   private PlayerEventListener? _playerEventListener;
   private MatchEventListener? _matchEventListener;
@@ -53,6 +54,8 @@ public partial class zAutoRestart7MC : BasePlugin
     services.AddSingleton<ISoundService, SoundService>();
     services.AddSingleton<IMessageFormatter, MessageFormatter>();
     services.AddSingleton<IWebhookService, WebhookService>();
+    services.AddSingleton<IPelicanApiClient, PelicanApiClient>();
+    services.AddSingleton<IPanelServerService, PanelServerService>();
     services.AddSingleton<IVoteExtendManager, VoteExtendManager>();
     services.AddSingleton<IRestartManager, RestartManager>();
 
@@ -66,6 +69,9 @@ public partial class zAutoRestart7MC : BasePlugin
 
     Core.Registrator.Register(_serviceProvider.GetRequiredService<AdminResetCommands>());
     Core.Registrator.Register(_serviceProvider.GetRequiredService<PlayerResetCommands>());
+
+    _panelServer = _serviceProvider.GetRequiredService<IPanelServerService>();
+    _panelServer.Start();
 
     _playerEventListener = _serviceProvider.GetRequiredService<PlayerEventListener>();
     _matchEventListener = _serviceProvider.GetRequiredService<MatchEventListener>();
@@ -81,6 +87,7 @@ public partial class zAutoRestart7MC : BasePlugin
     Core.Logger.LogInformation("Unloading zAutoRestart7MC...");
 
     _restartManager?.Shutdown();
+    _panelServer?.Dispose();
     _playerEventListener?.Dispose();
     _matchEventListener?.Dispose();
 

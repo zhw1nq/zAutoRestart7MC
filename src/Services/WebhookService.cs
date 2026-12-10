@@ -160,6 +160,27 @@ public class WebhookService : IWebhookService
     );
   }
 
+  public async Task SendHardStopAsync(string adminName, ulong adminSteamId)
+  {
+    if (!_config.CurrentValue.Webhook.Events.NotifyOnHardReset) return;
+
+    int countdownSeconds = Math.Max(1, _config.CurrentValue.CountdownSeconds);
+    var serverName = GetServerName();
+    var fields = new List<object>
+        {
+            new { name = "Server", value = $"`{serverName}`", inline = true },
+            new { name = "Triggered By", value = $"**{adminName}** (`{adminSteamId}`)", inline = true },
+            new { name = "Action", value = $"Forced {countdownSeconds}s stop sequence (Pelican API `stop`)", inline = false }
+        };
+
+    await PostEmbedAsync(
+        "🛑 Hard Stop Initiated",
+        $"An administrator triggered a server stop on **{serverName}**.",
+        15158332,
+        fields
+    );
+  }
+
   public async Task SendExtendVoteAsync(int extendedMinutes, DateTime newScheduledTime, int currentVotes, int totalPlayers)
   {
     if (!_config.CurrentValue.Webhook.Events.NotifyOnExtendVote) return;
@@ -224,7 +245,30 @@ public class WebhookService : IWebhookService
     );
   }
 
-  public async Task SendRestartingNowAsync(string reason)
+  public async Task SendRestartingNowAsync(string reason, string powerSignal = "restart")
+  {
+    if (!_config.CurrentValue.Webhook.Events.NotifyOnRestarting) return;
+
+    var isStop = string.Equals(powerSignal, "stop", StringComparison.OrdinalIgnoreCase);
+    var serverName = GetServerName();
+    var fields = new List<object>
+        {
+            new { name = "Server", value = $"`{serverName}`", inline = true },
+            new { name = "Signal", value = $"`{powerSignal}`", inline = true },
+            new { name = "Reason", value = $"`{reason}`", inline = false }
+        };
+
+    await PostEmbedAsync(
+        isStop ? "🛑 Server Stopping Now" : "🔄 Server Restarting Now",
+        isStop
+            ? $"Server **{serverName}** is kicking players sequentially and sending `stop` via Pelican API."
+            : $"Server **{serverName}** is kicking players sequentially and sending `restart` via Pelican API.",
+        15158332,
+        fields
+    );
+  }
+
+  public async Task SendPowerActionFailedAsync(string powerSignal, string errorDetail)
   {
     if (!_config.CurrentValue.Webhook.Events.NotifyOnRestarting) return;
 
@@ -232,12 +276,13 @@ public class WebhookService : IWebhookService
     var fields = new List<object>
         {
             new { name = "Server", value = $"`{serverName}`", inline = true },
-            new { name = "Reason", value = $"`{reason}`", inline = true }
+            new { name = "Signal", value = $"`{powerSignal}`", inline = true },
+            new { name = "Error", value = $"`{errorDetail}`", inline = false }
         };
 
     await PostEmbedAsync(
-        "🔄 Server Restarting Now",
-        $"Server **{serverName}** is shutting down for restart (`quit`).",
+        "❌ Pelican Power Action Failed",
+        $"Failed to execute Pelican power action `{powerSignal}` on **{serverName}**.",
         15158332,
         fields
     );

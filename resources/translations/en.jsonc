@@ -9,11 +9,17 @@
   // Final countdown sequence
   "chat.countdown.seconds": "[RED]WARNING:[DEFAULT] Server restarting in [RED]{0}[DEFAULT] second(s)!",
   "center.countdown.seconds": "<span color=\"red\" class=\"fontWeight-bold\">SERVER RESTARTING</span><br><span color=\"yellow\">in <span class=\"fontWeight-bold\">{0}s...</span></span>",
+  "chat.countdown.stop_seconds": "[RED]WARNING:[DEFAULT] Server stopping in [RED]{0}[DEFAULT] second(s)!",
+  "center.countdown.stop_seconds": "<span color=\"red\" class=\"fontWeight-bold\">SERVER STOPPING</span><br><span color=\"yellow\">in <span class=\"fontWeight-bold\">{0}s...</span></span>",
   "chat.restarting_now": "[RED]Server is restarting now! Please reconnect shortly...",
   "center.restarting_now": "<span color=\"red\" class=\"fontWeight-bold\">SERVER RESTARTING NOW</span><br><span color=\"white\">Please reconnect shortly...</span>",
-  // Hard Reset (!hreset)
+  "chat.stopping_now": "[RED]Server is shutting down now!",
+  "center.stopping_now": "<span color=\"red\" class=\"fontWeight-bold\">SERVER STOPPING NOW</span><br><span color=\"white\">Shutting down server...</span>",
+  // Hard Reset (!hreset) & Hard Stop (!hstop)
   "chat.hreset.executed": "[RED]Admin [GOLD]{0}[RED] forced a HARD RESET! Server restarting in [LIME]{1}[RED]s!",
   "center.hreset.executed": "<span color=\"red\" class=\"fontWeight-bold\">[HARD RESET]</span><br>Admin <span color=\"gold\">{0}</span> triggered reset!<br><span color=\"yellow\">Restarting in {1}s...</span>",
+  "chat.hstop.executed": "[RED]Admin [GOLD]{0}[RED] forced a SERVER STOP! Shutting down in [LIME]{1}[RED]s!",
+  "center.hstop.executed": "<span color=\"red\" class=\"fontWeight-bold\">[HARD STOP]</span><br>Admin <span color=\"gold\">{0}</span> triggered stop!<br><span color=\"yellow\">Stopping in {1}s...</span>",
   // Extend Reset (!ereset)
   "chat.ereset.not_scheduled": "[LIGHTRED]There is no scheduled restart pending or outside the extension window.",
   "chat.ereset.already_voted": "[YELLOW]You have already voted to extend the restart.",

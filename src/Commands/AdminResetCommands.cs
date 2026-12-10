@@ -47,6 +47,23 @@ public class AdminResetCommands
     _restartManager.TriggerHardReset(adminName, adminSteamId);
   }
 
+  [Command("hstop", registerRaw: true)]
+  public void HardStopCommand(ICommandContext context)
+  {
+    var requiredPerm = _config.CurrentValue.Permissions.HardStop;
+    if (!PermissionHelper.HasPermissionOrWildcard(_core, context.Sender, requiredPerm))
+    {
+      _formatter.Reply(context, "error.no_permission");
+      return;
+    }
+
+    string adminName = context.IsSentByPlayer ? context.Sender!.Name : "Console";
+    ulong adminSteamId = context.IsSentByPlayer ? context.Sender!.SteamID : 0;
+
+    _logger.LogInformation("Hard stop invoked by {Admin} ({SteamId}).", adminName, adminSteamId);
+    _restartManager.TriggerHardStop(adminName, adminSteamId);
+  }
+
   [Command("sreset", registerRaw: true)]
   public void SetResetCommand(ICommandContext context)
   {

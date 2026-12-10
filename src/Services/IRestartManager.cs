@@ -15,6 +15,7 @@ public interface IRestartManager
   bool RemoveTemporarySchedule(string adminName, ulong adminSteamId);
 
   void TriggerHardReset(string adminName, ulong adminSteamId);
-  void StartCountdown(string reason = "Scheduled restart");
+  void TriggerHardStop(string adminName, ulong adminSteamId);
+  void StartCountdown(string reason = "Scheduled restart", string powerSignal = "restart");
   void OnMatchEnd();
 }

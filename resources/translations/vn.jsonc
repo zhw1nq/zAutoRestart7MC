@@ -9,11 +9,17 @@
   // Final countdown sequence
   "chat.countdown.seconds": "[RED]CẢNH BÁO:[DEFAULT] Máy chủ khởi động lại trong [RED]{0}[DEFAULT] giây nữa!",
   "center.countdown.seconds": "<span color=\"red\" class=\"fontWeight-bold\">MÁY CHỦ KHỞI ĐỘNG LẠI</span><br><span color=\"yellow\">Còn lại: <span class=\"fontWeight-bold\">{0}s...</span></span>",
+  "chat.countdown.stop_seconds": "[RED]CẢNH BÁO:[DEFAULT] Máy chủ sẽ tắt sau [RED]{0}[DEFAULT] giây nữa!",
+  "center.countdown.stop_seconds": "<span color=\"red\" class=\"fontWeight-bold\">MÁY CHỦ ĐANG TẮT</span><br><span color=\"yellow\">Còn lại: <span class=\"fontWeight-bold\">{0}s...</span></span>",
   "chat.restarting_now": "[RED]Máy chủ đang thực hiện khởi động lại... Vui lòng kết nối lại sau!",
   "center.restarting_now": "<span color=\"red\" class=\"fontWeight-bold\">MÁY CHỦ ĐANG KHỞI ĐỘNG LẠI</span><br><span color=\"white\">Đang ngắt kết nối...</span>",
-  // Hard Reset (!hreset)
+  "chat.stopping_now": "[RED]Máy chủ đang thực hiện tắt hoàn toàn!",
+  "center.stopping_now": "<span color=\"red\" class=\"fontWeight-bold\">MÁY CHỦ ĐANG TẮT</span><br><span color=\"white\">Đang ngắt kết nối...</span>",
+  // Hard Reset (!hreset) & Hard Stop (!hstop)
   "chat.hreset.executed": "[RED]Admin [GOLD]{0}[RED] đã thực hiện HARD RESET! Máy chủ khởi động lại sau [LIME]{1}[RED]s!",
   "center.hreset.executed": "<span color=\"red\" class=\"fontWeight-bold\">[HARD RESET]</span><br>Admin <span color=\"gold\">{0}</span> đã thực hiện reset!<br><span color=\"yellow\">Khởi động lại sau {1}s...</span>",
+  "chat.hstop.executed": "[RED]Admin [GOLD]{0}[RED] đã thực hiện TẮT MÁY CHỦ! Server sẽ tắt sau [LIME]{1}[RED]s!",
+  "center.hstop.executed": "<span color=\"red\" class=\"fontWeight-bold\">[HARD STOP]</span><br>Admin <span color=\"gold\">{0}</span> đã thực hiện tắt server!<br><span color=\"yellow\">Tắt sau {1}s...</span>",
   // Extend Reset (!ereset)
   "chat.ereset.not_scheduled": "[LIGHTRED]Hiện tại máy chủ chưa có lịch sắp reset hoặc chưa đến khung giờ được gia hạn.",
   "chat.ereset.already_voted": "[YELLOW]Bạn đã bình chọn gia hạn trước đó rồi.",

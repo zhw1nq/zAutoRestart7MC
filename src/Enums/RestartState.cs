@@ -6,6 +6,6 @@ public enum RestartState
   Scheduled,
   WaitingForMatchEnd,
   Countdown,
-  Restarting
+  Restarting,
+  Stopping
 }
-

@@ -11,9 +11,10 @@ An automatic server restart plugin for **Counter-Strike 2** running on **Swiftly
 - **3-Second Countdown:** Visual countdown HUD in Center HTML before restart.
 - **Notification SFX:** Plays custom audio cue (`zUI.Success`) on alerts and countdown ticks via Source 2 SoundEvent.
 - **Match Protection:** Automatically postpones restart if a match is currently in progress.
-- **Safe Player Kick:** Kicks players with engine reason code `69` (`NETWORK_DISCONNECT_SERVER_SHUTDOWN`).
+- **Safe Sequential Player Kick:** Kicks human players one by one every `100ms` with engine reason code `69` (`NETWORK_DISCONNECT_SERVER_SHUTDOWN`) and verifies `0` players remain before sending power signals.
+- **Pelican Panel API Integration:** Automatically resolves server UUID from `/api/application/servers` by matching CS2 `hostname` (cached in `server_id.txt`) and sends `/api/client/servers/{uuid}/power` (`restart` / `stop`) without calling `quit`.
 - **Vote Extend (`!ereset`):** Players can vote to delay restart by X minutes (requires 80% approval and minimum 3 players).
-- **Admin Commands:** Instant hard reset (`!hreset`) and temporary schedule management (`!sreset`).
+- **Admin Commands:** Instant hard reset (`!hreset`), hard stop (`!hstop`), and temporary schedule management (`!sreset`).
 - **Discord Webhook:** Sends rich embed notifications for warnings, hard resets, extensions, and restarts.
 - **Multi-language:** Supports English and Vietnamese out of the box.
 
@@ -23,7 +24,8 @@ An automatic server restart plugin for **Counter-Strike 2** running on **Swiftly
 
 | Command | Permission | Description |
 | :--- | :--- | :--- |
-| `!hreset` | `admin.permission.reset.hard` | Forces an immediate hard restart (3s countdown) |
+| `!hreset` | `admin.permission.reset.hard` | Forces an immediate hard restart via Pelican API (`restart`) |
+| `!hstop` | `admin.permission.reset.stop` | Forces an immediate server stop via Pelican API (`stop`) |
 | `!sreset <time>` | `admin.permission.reset.set` | Schedules temporary restart (e.g., `1h`, `30m`, `45s`) |
 | `!sreset remove` | `admin.permission.reset.set` | Removes temporary schedule, reverts to crontab |
 | `!ereset` | *(None / Public)* | Votes to extend current restart schedule |
@@ -38,8 +40,15 @@ An automatic server restart plugin for **Counter-Strike 2** running on **Swiftly
     "CronSchedule": "0 */4 * * *",
     "WarningIntervalsMinutes": [ 30, 15, 10, 5, 1 ],
     "CountdownSeconds": 3,
+    "KickIntervalMs": 100,
     "NotificationSound": "zUI.Success",
     "WaitForMatchEnd": true,
+    "Panel": {
+      "BaseUrl": "https://sys.vhming.com",
+      "ApplicationToken": "",
+      "ClientToken": "",
+      "TimeoutSeconds": 10
+    },
     "Extend": {
       "AllowedWindowMinutes": 30,
       "ExtendMinutes": 30,
@@ -49,6 +58,7 @@ An automatic server restart plugin for **Counter-Strike 2** running on **Swiftly
     },
     "Permissions": {
       "HardReset": "admin.permission.reset.hard",
+      "HardStop": "admin.permission.reset.stop",
       "SetSchedule": "admin.permission.reset.set",
       "ExtendReset": ""
     },

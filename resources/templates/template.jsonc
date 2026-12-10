@@ -7,8 +7,11 @@
     // Time warning alerts before restart (in minutes).
     "WarningIntervalsMinutes": [ 30, 15, 10, 5, 1 ],
 
-    // Final countdown in seconds before server quits (default: 3).
+    // Final countdown in seconds before kicking players and sending power action (default: 3).
     "CountdownSeconds": 3,
+
+    // Delay in milliseconds between kicking each player sequentially before restart/stop (default: 100ms).
+    "KickIntervalMs": 100,
 
     // Sound effect (SFX) played on notifications and countdowns (leave empty "" to disable).
     // SoundEvent name defined in your vsndevts (e.g. "zUI.Success").
@@ -16,6 +19,15 @@
 
     // If true, the server will postpone restart until the current active match ends.
     "WaitForMatchEnd": true,
+
+    // Pelican Panel API configuration used to resolve this server's UUID (by matching CS2 'hostname')
+    // and send graceful 'restart' / 'stop' power signals without executing 'quit'.
+    "Panel": {
+      "BaseUrl": "https://sys.vhming.com",
+      "ApplicationToken": "",
+      "ClientToken": "",
+      "TimeoutSeconds": 10
+    },
 
     // Vote extension configuration (!ereset).
     "Extend": {
@@ -39,6 +51,7 @@
     // An empty string "" grants permission to all players.
     "Permissions": {
       "HardReset": "admin.permission.reset.hard",
+      "HardStop": "admin.permission.reset.stop",
       "SetSchedule": "admin.permission.reset.set",
       "ExtendReset": ""
     },
@@ -49,7 +62,7 @@
       "WebhookUrl": "https://discord.com/api/webhooks/YOUR_WEBHOOK_URL",
       "BotUsername": "CS2 Server AutoRestart",
       "AvatarUrl": "https://i.imgur.com/8QfJq1M.png",
-      // Server name override (if empty, automatically reads from convar 'hostname').
+      // Server name override for Discord embeds (if empty, automatically reads from convar 'hostname').
       "ServerNameOverride": "",
       "Events": {
         "NotifyOnWarning": true,
@@ -62,4 +75,3 @@
     }
   }
 }
-
