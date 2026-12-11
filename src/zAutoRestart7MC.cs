@@ -10,12 +10,7 @@ using zAutoRestart7MC.Services;
 
 namespace zAutoRestart7MC;
 
-[PluginMetadata(
-    Id = "zAutoRestart7MC",
-    Version = "1.0.0",
-    Name = "zAutoRestart7MC",
-    Author = "vhming",
-    Description = "Advanced server auto-restart plugin with crontab, HTML/chat warnings, 80% vote extend, and Discord webhook.")]
+[PluginMetadata(Id = "zAutoRestart7MC", Version = "3.5.0", Name = "zAutoRestart7MC", Author = "vhming", Description = "")]
 public partial class zAutoRestart7MC : BasePlugin
 {
   private ServiceProvider? _serviceProvider;

@@ -332,7 +332,6 @@ public class RestartManager : IRestartManager
         }
       }
 
-      // Confirm no human players remain; keep kicking any remaining/late-joining player at 100ms intervals until empty.
       var checkCount = 0;
       while (!ct.IsCancellationRequested && checkCount < MaxVerifyChecks)
       {
