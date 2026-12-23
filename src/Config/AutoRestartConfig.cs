@@ -2,7 +2,7 @@ namespace zAutoRestart7MC.Config;
 
 public class AutoRestartConfig
 {
-  public string CronSchedule { get; set; } = "0 */4 * * *";
+  public string CronSchedule { get; set; } = "0 0 * * *";
   public List<int> WarningIntervalsMinutes { get; set; } = [30, 15, 10, 5, 1];
   public int CountdownSeconds { get; set; } = 3;
   public int KickIntervalMs { get; set; } = 100;

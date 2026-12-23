@@ -1,7 +1,7 @@
 {
   "AutoRestart": {
-    // Crontab format: Minute Hour Day Month DayOfWeek ("0 */4 * * *" = every 4 hours)
-    "CronSchedule": "0 */4 * * *",
+    // Crontab format: Minute Hour Day Month DayOfWeek ("0 0 * * *" = daily at 00:00)
+    "CronSchedule": "0 0 * * *",
     "WarningIntervalsMinutes": [ 30, 15, 10, 5, 1 ],
     "CountdownSeconds": 3,
     "KickIntervalMs": 100,
