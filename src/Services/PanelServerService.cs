@@ -119,11 +119,19 @@ public sealed class PanelServerService : IPanelServerService
 
     try
     {
-      string hostname = string.Empty;
-      await _core.Scheduler.NextTickAsync(() =>
+      var hostnameTcs = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+      _core.Scheduler.NextTick(() =>
       {
-        hostname = _core.ConVar.FindAsString("hostname")?.ValueAsString?.Trim() ?? string.Empty;
-      }).ConfigureAwait(false);
+        try
+        {
+          hostnameTcs.TrySetResult(_core.ConVar.FindAsString("hostname")?.ValueAsString?.Trim() ?? string.Empty);
+        }
+        catch (Exception ex)
+        {
+          hostnameTcs.TrySetException(ex);
+        }
+      });
+      var hostname = await hostnameTcs.Task.ConfigureAwait(false);
 
       if (string.IsNullOrWhiteSpace(hostname))
       {

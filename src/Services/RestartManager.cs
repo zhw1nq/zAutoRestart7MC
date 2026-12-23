@@ -388,28 +388,49 @@ public class RestartManager : IRestartManager
 
   private Task<List<PlayerSnapshot>> GetHumanPlayerSnapshotsAsync()
   {
-    return _core.Scheduler.NextTickAsync(() =>
-        _core.PlayerManager.GetAllValidPlayers()
+    var tcs = new TaskCompletionSource<List<PlayerSnapshot>>(TaskCreationOptions.RunContinuationsAsynchronously);
+    _core.Scheduler.NextTick(() =>
+    {
+      try
+      {
+        tcs.TrySetResult(_core.PlayerManager.GetAllValidPlayers()
             .Where(p => p.IsValid && !p.IsFakeClient)
             .Select(p => new PlayerSnapshot(p.PlayerID, p.SessionId, p.Name))
             .ToList());
+      }
+      catch (Exception ex)
+      {
+        tcs.TrySetException(ex);
+      }
+    });
+    return tcs.Task;
   }
 
   private Task<bool> KickPlayerBySnapshotAsync(PlayerSnapshot snapshot)
   {
-    return _core.Scheduler.NextTickAsync(() =>
+    var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+    _core.Scheduler.NextTick(() =>
     {
-      var player = _core.PlayerManager.GetPlayer(snapshot.PlayerId);
-      if (player is not { IsValid: true, IsFakeClient: false } || player.SessionId != snapshot.SessionId)
+      try
       {
-        return false;
-      }
+        var player = _core.PlayerManager.GetPlayer(snapshot.PlayerId);
+        if (player is not { IsValid: true, IsFakeClient: false } || player.SessionId != snapshot.SessionId)
+        {
+          tcs.TrySetResult(false);
+          return;
+        }
 
-      _logger.LogDebug("[AutoRestart] Kicking player {Name} (ID={PlayerId}) before '{Signal}'...",
-          snapshot.Name, snapshot.PlayerId, _pendingSignal);
-      player.Kick("SERVER_SHUTDOWN", ENetworkDisconnectionReason.NETWORK_DISCONNECT_SERVER_SHUTDOWN);
-      return true;
+        _logger.LogDebug("[AutoRestart] Kicking player {Name} (ID={PlayerId}) before '{Signal}'...",
+            snapshot.Name, snapshot.PlayerId, _pendingSignal);
+        player.Kick("SERVER_SHUTDOWN", ENetworkDisconnectionReason.NETWORK_DISCONNECT_SERVER_SHUTDOWN);
+        tcs.TrySetResult(true);
+      }
+      catch (Exception ex)
+      {
+        tcs.TrySetException(ex);
+      }
     });
+    return tcs.Task;
   }
 
   public void TriggerHardReset(string adminName, ulong adminSteamId)
