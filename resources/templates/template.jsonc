@@ -1,39 +1,30 @@
 {
   "AutoRestart": {
-    // Crontab format: Minute Hour Day Month DayOfWeek ("0 0 * * *" = daily at 00:00)
     "CronSchedule": "0 0 * * *",
     "WarningIntervalsMinutes": [ 30, 15, 10, 5, 1 ],
     "CountdownSeconds": 3,
     "KickIntervalMs": 100,
-    // SoundEvent defined in vsndevts (empty "" = disabled)
     "NotificationSound": "zUI.Success",
     "WaitForMatchEnd": true,
-
-    // Pelican Panel API (ServerNameOverride = "" reads convar 'hostname')
     "Panel": {
       "BaseUrl": "https://sys.vhming.com",
       "ApplicationToken": "",
       "ClientToken": "",
       "TimeoutSeconds": 10
     },
-
     "Extend": {
       "AllowedWindowMinutes": 30,
       "ExtendMinutes": 30,
       "RequiredPercentage": 80.0,
-      // 0 = unlimited
       "MaxExtendsPerCycle": 2,
       "MinPlayersToVote": 3
     },
-
-    // Empty string "" grants permission to all players
     "Permissions": {
       "HardReset": "admin.permission.reset.hard",
       "HardStop": "admin.permission.reset.stop",
       "SetSchedule": "admin.permission.reset.set",
       "ExtendReset": ""
     },
-
     "Webhook": {
       "Enabled": true,
       "WebhookUrl": "https://discord.com/api/webhooks/YOUR_WEBHOOK_URL",
