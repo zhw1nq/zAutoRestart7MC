@@ -10,7 +10,7 @@ using zAutoRestart7MC.Services;
 
 namespace zAutoRestart7MC;
 
-[PluginMetadata(Id = "zAutoRestart7MC", Version = "4.0.0", Name = "zAutoRestart7MC", Author = "vhming", Description = "")]
+[PluginMetadata(Id = "zAutoRestart7MC", Version = "4.1.0", Name = "zAutoRestart7MC", Author = "vhming", Description = "")]
 public partial class zAutoRestart7MC : BasePlugin
 {
   private ServiceProvider? _serviceProvider;
